@@ -43,7 +43,7 @@ export async function sendContactEmail(formData: FormData) {
     service,
   });
 
-  // TODO: integrate with Resend, SendGrid, or nodemailer to deliver inquiry to contact@corelogic-system.my
+  // TODO: integrate with Resend, SendGrid, or nodemailer to deliver inquiry to info@corelogic-system.my
   // and confirmationEmail to the visitor's email address.
   console.log("Contact inquiry prepared:", {
     locale,

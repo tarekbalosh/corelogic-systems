@@ -57,7 +57,17 @@ export default async function LocalizedPrivacyPage({ params }: PageProps) {
               <h2 className="text-2xl font-semibold mt-8 mb-4 text-foreground break-words hyphens-auto">
                 {section.heading}
               </h2>
-              <p>{section.body}</p>
+              <p>
+                {section.body.split(/(info@corelogic-system\.my)/).map((part, i) =>
+                  part === "info@corelogic-system.my" ? (
+                    <a key={i} href={`mailto:${part}`} dir="ltr" className="text-cyan-400 hover:underline">
+                      {part}
+                    </a>
+                  ) : (
+                    <React.Fragment key={i}>{part}</React.Fragment>
+                  )
+                )}
+              </p>
             </section>
           ))}
         </div>

@@ -4,7 +4,7 @@ export const siteConfig = {
   nameAr: "كورلوجيك سيستمز",
   domain: "corelogic-system.my",
   url: "https://www.corelogic-system.my",
-  email: "contact@corelogic-system.my",
+  email: "info@corelogic-system.my",
   phone: "+601169397149",
   address: {
     streetAddress: "Menara IQ, Tun Razak Exchange",
