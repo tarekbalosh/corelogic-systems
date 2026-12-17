@@ -78,7 +78,7 @@
     ],
     "portfolioTitle": "Ausgewählte Projekte",
     "portfolioSubtitle": "Ein Einblick in individuelle Softwarelösungen und Systeme aus realen Projekten.",
-    "portfolioCta": "Projekt ansehen"
+    "portfolioCta": "Projektdetails ansehen"
   },
   "about": {
     "heroTitle1": "Über unser",
@@ -240,18 +240,25 @@
     ]
   },
   "projectsPage": {
-    "heroTitle1": "Ausgewählte",
-    "heroTitle2": "Projekte",
-    "heroSubtitle": "Einblick in individuelle Geschäftssysteme und Anwendungen, die wir für reale Einsatzszenarien umgesetzt haben.",
-    "viewCaseStudy": "Fallstudie ansehen",
+    "heroTitle1": "Unsere",
+    "heroTitle2": "Kundenprojekte",
+    "heroSubtitle": "Praxisnahe Softwaresysteme, Webanwendungen und Plattformen, die wir für reale Kundenanforderungen entwickelt und umgesetzt haben.",
+    "viewCaseStudy": "Projektdetails ansehen",
     "backToAll": "Zurück zu allen Projekten",
     "challengeHeading": "Die Ausgangssituation",
     "solutionHeading": "Unsere Lösung",
-    "featuresHeading": "Wichtige Funktionen",
+    "featuresHeading": "Umgesetzte Funktionen",
     "technologiesHeading": "Eingesetzte Technologien",
     "resultHeading": "Projektumfang & Ergebnis",
-    "demoAvailable": "Live-Demo verfügbar",
-    "viewLiveDemo": "Live-Demo öffnen"
+    "liveWebsiteAvailable": "Live-Website verfügbar",
+    "visitLiveWebsite": "Live-Website besuchen",
+    "badges": {
+      "clientProject": "Kundenprojekt",
+      "liveWebsite": "Live-Website",
+      "ecommercePlatform": "E-Commerce-Plattform",
+      "webApplication": "Webanwendung",
+      "saasPlatform": "SaaS-Plattform"
+    }
   },
   "serviceDetails": {
     "software-dev": {

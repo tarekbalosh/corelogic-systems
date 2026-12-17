@@ -10,6 +10,7 @@ import {
   ArrowUpLeft,
   ArrowUpRight,
   Bot,
+  ExternalLink,
   Globe,
   LineChart,
   Monitor,
@@ -47,9 +48,11 @@ const cardVariants = {
 export function HomeView({
   locale,
   dict,
+  projectsDict,
 }: {
   locale: Locale;
   dict: Dictionary["home"];
+  projectsDict: Dictionary["projectsPage"];
 }) {
   const isArabic = locale === "ar";
   const ForwardArrow = isArabic ? ArrowLeft : ArrowRight;
@@ -266,51 +269,100 @@ export function HomeView({
                 const tags =
                   (project.tags as Record<string, string[]>)[locale] ??
                   project.tags.en;
+                const projectHref = localizedPath(
+                  `/our-projects/${project.slug}`,
+                  locale
+                );
+                const platformBadge = projectsDict.badges[project.projectType];
 
                 return (
-                  <motion.div
+                  <motion.article
                     key={project.slug}
                     variants={cardVariants}
-                    whileHover={{ y: -10 }}
+                    whileHover={{ y: -8 }}
                     className={span}
                   >
-                    <Link
-                      href={localizedPath(
-                        `/our-projects/${project.slug}`,
-                        locale
-                      )}
-                      className="block h-full w-full group"
-                    >
-                      <div className="relative h-full w-full bg-background rounded-3xl border border-foreground/10 group-hover:border-primary/30 group-hover:shadow-2xl transition-all duration-500 overflow-hidden">
-                        <Image
-                          src={project.image}
-                          alt={title}
-                          fill
-                          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                          className="object-cover group-hover:scale-105 transition-all duration-700 opacity-90 group-hover:opacity-100"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-6 md:p-8 flex flex-col justify-end opacity-95 group-hover:opacity-100 transition-opacity">
-                          <div className="space-y-3.5 translate-y-0 lg:translate-y-6 lg:group-hover:translate-y-0 transition-transform duration-500 ease-out">
-                            <div className="space-y-2">
-                              <span className="text-[11px] md:text-xs font-bold text-white uppercase tracking-wider bg-primary/80 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full inline-block shadow-sm">
-                                {category}
-                              </span>
-                              <h3 className="text-xl md:text-2xl font-bold text-white drop-shadow-md leading-tight break-words hyphens-auto">
+                    <div className="relative h-full w-full group bg-background rounded-3xl border border-foreground/10 hover:border-primary/40 hover:shadow-2xl transition-all duration-500 overflow-hidden">
+                      <Image
+                        src={project.image}
+                        alt={title}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                        className="object-cover object-top group-hover:scale-105 transition-all duration-700 opacity-90 group-hover:opacity-100"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/92 via-black/50 to-black/15 p-6 md:p-7 flex flex-col justify-between opacity-95 group-hover:opacity-100 transition-opacity">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="text-[11px] font-semibold text-white bg-primary/85 backdrop-blur-md border border-white/20 px-2.5 py-1 rounded-full shadow-sm">
+                              {projectsDict.badges.clientProject}
+                            </span>
+                            <span className="text-[11px] font-medium text-white/95 bg-black/50 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-full">
+                              {platformBadge}
+                            </span>
+                          </div>
+                          {project.liveUrl && (
+                            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-100 bg-emerald-950/80 backdrop-blur-md border border-emerald-400/35 px-2.5 py-1 rounded-full">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                              <span>{projectsDict.badges.liveWebsite}</span>
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="space-y-3.5">
+                          <div className="space-y-1.5">
+                            <span className="text-[11px] font-semibold text-white/75 uppercase tracking-wider block">
+                              {category}
+                            </span>
+                            <Link href={projectHref} className="block">
+                              <h3 className="text-xl md:text-2xl font-bold text-white drop-shadow-md leading-tight break-words hyphens-auto group-hover:text-primary-foreground transition-colors">
                                 {title}
                               </h3>
-                            </div>
-                            <div className="flex flex-wrap gap-1.5">
-                              {tags.slice(0, 4).map((tag) => (
-                                <span
-                                  key={tag}
-                                  className="px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-medium text-white/90 backdrop-blur-md"
-                                >
-                                  {tag}
-                                </span>
-                              ))}
-                            </div>
-                            <div className="opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 pt-2">
+                            </Link>
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {tags.slice(0, 3).map((tag) => (
                               <span
+                                key={tag}
+                                className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-medium text-white/90 backdrop-blur-md"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                            {project.liveUrl ? (
+                              <>
+                                <a
+                                  href={project.liveUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className={buttonVariants({
+                                    variant: "primary",
+                                    size: "sm",
+                                    className: "w-full sm:w-auto",
+                                  })}
+                                >
+                                  <span>{projectsDict.visitLiveWebsite}</span>
+                                  <ExternalLink
+                                    size={15}
+                                    className={
+                                      isArabic
+                                        ? "shrink-0 -scale-x-100"
+                                        : "shrink-0"
+                                    }
+                                  />
+                                </a>
+                                <Link
+                                  href={projectHref}
+                                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md transition-colors"
+                                >
+                                  <span>{dict.portfolioCta}</span>
+                                  <CornerArrow size={14} className="shrink-0" />
+                                </Link>
+                              </>
+                            ) : (
+                              <Link
+                                href={projectHref}
                                 className={buttonVariants({
                                   variant: "primary",
                                   size: "sm",
@@ -322,13 +374,13 @@ export function HomeView({
                                   size={16}
                                   className="shrink-0 transition-transform duration-250"
                                 />
-                              </span>
-                            </div>
+                              </Link>
+                            )}
                           </div>
                         </div>
                       </div>
-                    </Link>
-                  </motion.div>
+                    </div>
+                  </motion.article>
                 );
               })}
             </motion.div>

@@ -78,7 +78,7 @@
     ],
     "portfolioTitle": "Featured Projects",
     "portfolioSubtitle": "A showcase of custom software and systems we have built for our clients.",
-    "portfolioCta": "View Project"
+    "portfolioCta": "View Project Details"
   },
   "about": {
     "heroTitle1": "About Our",
@@ -241,17 +241,24 @@
   },
   "projectsPage": {
     "heroTitle1": "Our",
-    "heroTitle2": "Featured Work",
-    "heroSubtitle": "Explore a showcase of custom software and systems we have built for real operational use cases.",
-    "viewCaseStudy": "View Case Study",
-    "backToAll": "Back to all work",
+    "heroTitle2": "Client Projects",
+    "heroSubtitle": "Real-world software systems, web applications, and platforms designed, developed, and delivered for our clients.",
+    "viewCaseStudy": "View Project Details",
+    "backToAll": "Back to all projects",
     "challengeHeading": "The Challenge",
     "solutionHeading": "Our Solution",
-    "featuresHeading": "Key Features",
+    "featuresHeading": "Key Features Delivered",
     "technologiesHeading": "Technologies Used",
     "resultHeading": "Overview & Scope",
-    "demoAvailable": "Live Demo Available",
-    "viewLiveDemo": "View Live Demo"
+    "liveWebsiteAvailable": "Live Website Available",
+    "visitLiveWebsite": "Visit Live Website",
+    "badges": {
+      "clientProject": "Client Project",
+      "liveWebsite": "Live Website",
+      "ecommercePlatform": "E-Commerce Platform",
+      "webApplication": "Web Application",
+      "saasPlatform": "SaaS Platform"
+    }
   },
   "serviceDetails": {
     "software-dev": {

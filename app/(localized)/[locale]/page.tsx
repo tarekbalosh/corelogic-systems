@@ -36,7 +36,11 @@ export default async function LocalizedHomePage({ params }: PageProps) {
           locale,
         })}
       />
-      <HomeView locale={locale} dict={dict.home} />
+      <HomeView
+        locale={locale}
+        dict={dict.home}
+        projectsDict={dict.projectsPage}
+      />
     </>
   );
 }

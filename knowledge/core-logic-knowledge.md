@@ -83,9 +83,9 @@
 3. **Student Visa Management** — Agency platform for student study-abroad applications, visa status tracking, and document archiving (`https://management-students.vercel.app/dashboard`).
 4. **BookEase** — Service scheduling, appointment automation, and staff management platform (`https://book-ease-red.vercel.app/`).
 5. **Hospital Management System** — Full-stack healthcare suite covering patient/doctor records, shifts, prescriptions, pharmacy inventory alerts, and billing (`https://hospital-management-nine-delta.vercel.app/login`).
-6. **Car Rental Platform** — Malaysian automotive rental platform with fleet search, MYR daily pricing display, and multi-language booking (`https://cars-alrayees.vercel.app/en`).
+6. **Car Rental Platform** — Malaysian automotive rental platform with fleet search, MYR daily pricing display, and multi-language booking (`https://www.alrayeesautocare.com/en`).
 7. **Corelogic CRM** — Sales pipeline, leads/contacts directory, deal tracking, task reminders, and revenue analytics (`https://corelogic-crm.vercel.app/`).
-8. **Al Rayees Trading Platform** — B2B international commodity catalog and Request-a-Quote (RFQ) PWA (`https://alrayees.vercel.app/`).
+8. **Al Rayees Trading Platform** — B2B international commodity catalog and Request-a-Quote (RFQ) PWA (`https://www.alrayeesmy.com/`).
 9. **Consultation Booking Platform** — Bilingual 3-step consultation booking wizard with admin approval workflow and WhatsApp notifications (`https://booking-systembro.vercel.app/en`).
 10. **ShopLink WhatsApp Storefront** — Retail/bakery online catalog with slide-over cart in MYR and direct WhatsApp order checkout (`https://shope-link.vercel.app/`).
 

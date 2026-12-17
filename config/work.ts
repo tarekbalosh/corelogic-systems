@@ -10,10 +10,16 @@ export type LocalizedList = {
   ar: string[];
 };
 
+export type ProjectType =
+  | "webApplication"
+  | "saasPlatform"
+  | "ecommercePlatform";
+
 export type Project = {
   slug: string;
   title: LocalizedText;
   category: LocalizedText;
+  projectType: ProjectType;
   metaDescription: LocalizedText;
   image: string;
   secondaryImages?: { src: string; alt: LocalizedText }[];
@@ -23,8 +29,8 @@ export type Project = {
   features: LocalizedList;
   technologies: string[];
   result: LocalizedText;
-  demoLink?: string;
-  demoNote?: LocalizedText;
+  liveUrl?: string;
+  liveNote?: LocalizedText;
 };
 
 export const projectsData: Project[] = [
@@ -40,6 +46,7 @@ export const projectsData: Project[] = [
       de: "Finanzsystem",
       ar: "نظام مالي",
     },
+    projectType: "webApplication",
     metaDescription: {
       en: "Case study: Accounting Pro — a centralized financial dashboard uniting restaurant POS transactions, inventory tracking, and automated tax reporting.",
       de: "Fallstudie Accounting Pro: Zentrales Finanz-Dashboard zur Verbindung von POS-Transaktionen, Warenwirtschaft und automatisiertem Steuer-Reporting.",
@@ -80,7 +87,12 @@ export const projectsData: Project[] = [
       de: "Entwickelt von CoreLogic Systems als einheitliche Finanzanwendung, die POS-Umsätze, Bestandsbewegungen, automatisierte Steuerberechnungen und strukturierte Finanzberichte zentral bündelt.",
       ar: "طُوّر بواسطة CoreLogic Systems كمنظومة مالية موحدة تربط مبيعات نقاط البيع وحركة المخزون والحسابات الضريبية الآلية والتقارير المالية المفصلة في تطبيق ويب واحد.",
     },
-    demoLink: "https://account-systems.vercel.app/",
+    liveUrl: "https://account-systems.vercel.app/",
+    liveNote: {
+      en: "Developed for real-world restaurant accounting and inventory workflows, currently deployed and accessible online.",
+      de: "Entwickelt für reale Buchhaltungs- und Bestandsprozesse in der Gastronomie – aktuell online erreichbar.",
+      ar: "طُوّر لمتطلبات المحاسبة وإدارة المخزون الفعلية للمطاعم، وهو منشور ومتاح حاليًا عبر الإنترنت.",
+    },
   },
   {
     slug: "pos-system",
@@ -94,6 +106,7 @@ export const projectsData: Project[] = [
       de: "Gastronomie-POS",
       ar: "نقاط بيع المطاعم",
     },
+    projectType: "webApplication",
     metaDescription: {
       en: "Case study: Tablet-optimized restaurant POS system with kitchen display integration, table management, and offline-capable order processing.",
       de: "Fallstudie POS-Kassensystem: Tablet-optimierte Gastronomie-Software mit Küchendisplay, Tischverwaltung und zuverlässigem Offline-Modus.",
@@ -126,7 +139,12 @@ export const projectsData: Project[] = [
       de: "Entwickelt von CoreLogic Systems als Tablet-orientiertes Gastronomie-POS für Bestellaufnahme, direkte Küchendisplay-Anbindung, Tischverwaltung und stabilen Offline-Betrieb.",
       ar: "طُوّر بواسطة CoreLogic Systems كنظام نقاط بيع مخصص للأجهزة اللوحية يغطي إدخال الطلبات ومزامنة شاشة المطبخ وإدارة الطاولات والعمل المستمر دون اتصال.",
     },
-    demoLink: "https://system-pos-resturant.vercel.app/pos",
+    liveUrl: "https://system-pos-resturant.vercel.app/pos",
+    liveNote: {
+      en: "Built for real-world restaurant point-of-sale and kitchen operations, currently deployed and accessible online.",
+      de: "Entwickelt für reale Restaurant- und Küchenabläufe – aktuell online erreichbar.",
+      ar: "صُمم وطُوّر لتشغيل نقاط البيع وشاشات المطبخ في المطاعم، وهو منشور ومتاح حاليًا عبر الإنترنت.",
+    },
   },
   {
     slug: "student-management",
@@ -140,6 +158,7 @@ export const projectsData: Project[] = [
       de: "Reise- & Bildungsagenturen",
       ar: "مكاتب سياحية وخدمات طلابية",
     },
+    projectType: "webApplication",
     metaDescription: {
       en: "Case study: Student Visa Management platform for education agencies to track study visa statuses, manage applications, and archive documents.",
       de: "Fallstudie Studierenden- & Visaverwaltung: Individuelle Software für Agenturen zur Antragsverfolgung, Statusübersicht und Dokumentenarchivierung.",
@@ -184,7 +203,12 @@ export const projectsData: Project[] = [
       de: "Entwickelt von CoreLogic Systems als zentrales Verwaltungssystem für Agenturen mit Studierendenaufnahme, Visastatus-Verfolgung, Kommunikationsnotizen und digitalem Dokumentenarchiv.",
       ar: "طُوّر بواسطة CoreLogic Systems كمنصة تشغيل مركزية للمكاتب تغطي تسجيل الطلاب وتتبع مراحل التأشيرات وتنسيق المراسلات وأرشفة المستندات الرقمية.",
     },
-    demoLink: "https://management-students.vercel.app/dashboard",
+    liveUrl: "https://management-students.vercel.app/dashboard",
+    liveNote: {
+      en: "Built for education and travel agency visa workflows, currently deployed and accessible online.",
+      de: "Entwickelt für reale Antrags- und Visaprozesse von Agenturen – aktuell online erreichbar.",
+      ar: "طُوّر لإدارة طلبات التأشيرات وملفات الطلاب لمكاتب الخدمات التعليمية، وهو منشور ومتاح حاليًا عبر الإنترنت.",
+    },
   },
   {
     slug: "book-ease",
@@ -198,6 +222,7 @@ export const projectsData: Project[] = [
       de: "Terminplattform",
       ar: "منصة حجوزات",
     },
+    projectType: "saasPlatform",
     metaDescription: {
       en: "Case study: BookEase SaaS scheduling platform for service businesses to automate online bookings, manage staff rosters, and view analytics.",
       de: "Fallstudie BookEase: Zentrale SaaS-Terminplattform für Dienstleister zur Automatisierung von Buchungen, Mitarbeiterplanung und Auswertungen.",
@@ -234,7 +259,12 @@ export const projectsData: Project[] = [
       de: "Entwickelt von CoreLogic Systems als modulare SaaS-Terminplattform mit Online-Buchungsstrecke, Mitarbeiter-Einsatzplanung und übersichtlichem Analyse-Dashboard.",
       ar: "طُوّر بواسطة CoreLogic Systems كتطبيق حجز سحابي معياري يجمع بين مسارات الحجز الإلكتروني وإدارة توفر الموظفين ولوحة التحليلات التشغيلية.",
     },
-    demoLink: "https://book-ease-red.vercel.app/",
+    liveUrl: "https://book-ease-red.vercel.app/",
+    liveNote: {
+      en: "Built for service business appointment scheduling and staff management, currently deployed and accessible online.",
+      de: "Entwickelt für reale Terminbuchungs- und Planungsprozesse von Dienstleistern – aktuell online erreichbar.",
+      ar: "طُوّر لتنظيم حجوزات المواعيد وجداول الموظفين للشركات الخدمية، وهو منشور ومتاح حاليًا عبر الإنترنت.",
+    },
   },
   {
     slug: "hospital-management",
@@ -248,6 +278,7 @@ export const projectsData: Project[] = [
       de: "Gesundheitswesen",
       ar: "الرعاية الصحية",
     },
+    projectType: "saasPlatform",
     metaDescription: {
       en: "Case study: Full-stack Hospital Management System with patient & doctor records, shift scheduling, pharmacy stock alerts, and billing.",
       de: "Fallstudie Klinikverwaltungssystem: Full-Stack-Software für Patientenakten, Arzt-Dienstpläne, Apothekenbestand und Abrechnung mit Rollenrechten.",
@@ -302,11 +333,11 @@ export const projectsData: Project[] = [
       de: "Entwickelt von CoreLogic Systems als durchgängige digitale Klinikverwaltungs-Suite für klinische Abläufe, Dienstpläne, Apothekenbestand und Abrechnung mit rollenbasierter Zugriffskontrolle über zentrale Module: Management-Dashboard, Patienten- & Arztverwaltung, Schichtpläne, Termine & Rezepte, Apotheken- & Lagerwarnungen sowie Abrechnung & Benachrichtigungen.",
       ar: "تم تطويره بواسطة CoreLogic Systems كمنظومة رقمية متكاملة لإدارة المستشفيات (مستشفى الرعاية) تغطي المسارات السريرية، ومناوبات الموظفين، ومخزون الصيدلية، والفوترة المالية مع نظام صلاحيات متعدد الأدوار عبر وحدات رئيسية تشمل: لوحة التحكم التنفيذية، إدارة المرضى والأطباء، مناوبات الموظفين، المواعيد والوصفات الطبية، تنبيهات مخزون الصيدلية والمستودع، والفواتير والإشعارات.",
     },
-    demoLink: "https://hospital-management-nine-delta.vercel.app/login",
-    demoNote: {
-      en: "Live interactive healthcare administration suite with role-based access and real-time hospital analytics",
-      de: "Interaktive Live-Vorschau der Klinikverwaltung mit rollenbasiertem Zugriff und Echtzeit-Auswertungen",
-      ar: "معاينة حية لمنظومة إدارة المستشفيات (مستشفى الرعاية) مع صلاحيات متعددة الأدوار وتحليلات فورية",
+    liveUrl: "https://hospital-management-nine-delta.vercel.app/login",
+    liveNote: {
+      en: "Client healthcare administration platform with role-based access and real-time operational analytics, currently deployed online.",
+      de: "Kundenprojekt für die digitale Klinikverwaltung mit rollenbasiertem Zugriff und Echtzeit-Auswertungen – aktuell online erreichbar.",
+      ar: "منصة إدارة مستشفيات متكاملة طُوّرت للعمل الفعلي مع صلاحيات متعددة الأدوار وتحليلات فورية، ومتاحة حاليًا عبر الإنترنت.",
     },
   },
   {
@@ -321,6 +352,7 @@ export const projectsData: Project[] = [
       de: "Mobilität & Fahrzeuge",
       ar: "تأجير السيارات",
     },
+    projectType: "ecommercePlatform",
     metaDescription: {
       en: "Case study: Responsive Car Rental Platform featuring fast vehicle category filtering, transparent daily pricing, and multi-language booking.",
       de: "Fallstudie Mietwagen-Plattform: Responsives Webdesign mit schneller Fahrzeugfilterung, transparenter Preisübersicht und mehrsprachiger Buchung.",
@@ -368,11 +400,11 @@ export const projectsData: Project[] = [
       de: "Konzipiert und entwickelt von CoreLogic Systems als responsive Mietwagen-Plattform mit Flottenübersicht, Kategorie- und Ausstattungsfiltern, transparenter Tagespreisdarstellung und mehrsprachigem Buchungsablauf.",
       ar: "صُممت وطُوّرت بواسطة CoreLogic Systems كمنصة تأجير سيارات متجاوبة تجمع بين استعراض الأسطول والفلترة حسب الفئة والمواصفات والأسعار الشفافة وتجربة الحجز متعددة اللغات.",
     },
-    demoLink: "https://cars-alrayees.vercel.app/en",
-    demoNote: {
-      en: "Live interactive car rental platform with fleet browsing and filtering",
-      de: "Interaktive Live-Demo der Mietwagen-Plattform mit Flottenübersicht und Filterfunktion",
-      ar: "منصة تأجير سيارات تفاعلية مباشرة مع استعراض الأسطول والفلترة الفورية",
+    liveUrl: "https://www.alrayeesautocare.com/en",
+    liveNote: {
+      en: "Client car rental platform featuring fleet browsing, category filtering, and multi-language booking, currently live online.",
+      de: "Kundenprojekt einer Mietwagen-Plattform mit Flottenübersicht, Filterfunktion und mehrsprachiger Buchung – aktuell online erreichbar.",
+      ar: "منصة تأجير سيارات فعلية تتيح استعراض الأسطول والفلترة الفورية والحجز متعدد اللغات، وهي متاحة مباشرة عبر الإنترنت.",
     },
   },
   {
@@ -387,6 +419,7 @@ export const projectsData: Project[] = [
       de: "Unternehmens-SaaS",
       ar: "برمجيات الأعمال",
     },
+    projectType: "saasPlatform",
     metaDescription: {
       en: "Case study: Corelogic CRM — an enterprise SaaS platform for visual sales pipelines, lead directories, task reminders, and revenue analytics.",
       de: "Fallstudie Corelogic CRM: Individuelle SaaS-Lösung für visuelle Vertriebspipelines, Kontaktverwaltung, Aufgabenplanung und Umsatzanalysen.",
@@ -434,11 +467,11 @@ export const projectsData: Project[] = [
       de: "Entwickelt von CoreLogic Systems, damit wachsende Unternehmen Kundendaten bündeln, Abschlussquoten nachvollziehen und verstreute Tabellen durch zentrale Module ablösen können: KPI-Dashboard, Lead- & Kontaktverzeichnis, Deals & visuelle Vertriebspipeline, Aufgabenverwaltung mit Fälligkeitserinnerungen sowie Auswertungen.",
       ar: "تم تطويره بواسطة CoreLogic Systems لمساعدة الشركات النامية على توحيد بيانات العملاء، ومراقبة معدلات التحويل، والتخلص من جداول البيانات المبعثرة عبر وحدات متكاملة تشمل: لوحة مؤشرات الأداء، دليل العملاء وجهات الاتصال، إدارة الصفقات ومسار المبيعات المرئي، إدارة المهام مع التذكيرات، والتقارير التحليلية.",
     },
-    demoLink: "https://corelogic-crm.vercel.app/",
-    demoNote: {
-      en: "Live interactive CRM dashboard with sample leads, visual deal pipeline, and revenue analytics",
-      de: "Interaktive Live-Demo des Corelogic CRM-Dashboards mit Beispieldaten, visueller Pipeline und Auswertungen",
-      ar: "معاينة حية تفاعلية للوحة تحكم CRM مع بيانات تجريبية للعملاء ومسار الصفقات وتحليلات الإيرادات",
+    liveUrl: "https://corelogic-crm.vercel.app/",
+    liveNote: {
+      en: "Client CRM platform with a leads & contacts directory, visual sales pipeline, task reminders, and revenue analytics, currently deployed online.",
+      de: "Kundenprojekt eines CRM-Systems mit Kontaktverzeichnis, visueller Vertriebspipeline, Aufgabenverwaltung und Umsatzauswertungen – aktuell online erreichbar.",
+      ar: "منصة CRM متكاملة لإدارة العملاء ومسار الصفقات والتذكيرات وتحليلات الإيرادات، وهي منشورة ومتاحة حاليًا عبر الإنترنت.",
     },
   },
   {
@@ -453,6 +486,7 @@ export const projectsData: Project[] = [
       de: "Internationaler Handel",
       ar: "التجارة الدولية",
     },
+    projectType: "webApplication",
     metaDescription: {
       en: "Case study: Al Rayees Trading Platform — B2B commodity catalog and Request-a-Quote (RFQ) PWA built for international agricultural trade.",
       de: "Fallstudie Al Rayees Trading Platform: B2B-Handelsplattform mit Rohstoffkatalog, strukturierter RFQ-Angebotsanfrage und PWA-Architektur.",
@@ -500,11 +534,11 @@ export const projectsData: Project[] = [
       de: "Konzipiert und entwickelt von CoreLogic Systems für das in Malaysia ansässige Handelsunternehmen Al Rayees SDN BHD zur digitalen Präsentation in internationalen Märkten – inklusive Produktlinien-Katalog (Baumwolle, Reis, Palmöl, Rohzucker), B2B-Angebotsanfrage-System und direkter WhatsApp-/Kontaktanbindung.",
       ar: "تم تصميمها وتطويرها بواسطة CoreLogic Systems لشركة التجارة العالمية الماليزية Al Rayees SDN BHD لتأسيس حضور رقمي عالمي المستوى يخدم أكثر من 50 سوقًا دوليًا، مع استعراض شامل لخطوط المنتجات (القطن، الأرز، زيت النخيل، السكر الخام)، ونظام طلب عروض الأسعار للشركات (B2B)، ومؤشرات الثقة المؤسسية، والتكامل الفوري مع واتساب.",
     },
-    demoLink: "https://alrayees.vercel.app/",
-    demoNote: {
-      en: "Explore the live Al Rayees SDN BHD global commodity trading platform, interactive product catalog, and B2B RFQ system",
-      de: "Live-Vorschau der Handelsplattform von Al Rayees SDN BHD mit Produktkatalog und B2B-RFQ-Anfrage",
-      ar: "معاينة حية لمنصة الريس للتجارة الدولية واستعراض كتالوج السلع الأساسية ونظام طلب عروض الأسعار للشركات",
+    liveUrl: "https://www.alrayeesmy.com/",
+    liveNote: {
+      en: "Live client trading platform built for Al Rayees SDN BHD featuring an international commodity catalog and B2B RFQ workflow.",
+      de: "Live-Kundenprojekt für Al Rayees SDN BHD mit internationalem Rohstoffkatalog und B2B-Angebotsanfrage (RFQ).",
+      ar: "المنصة الرسمية المباشرة لشركة الريس للتجارة الدولية، وتضم كتالوج السلع الأساسية ونظام طلب عروض الأسعار للشركات.",
     },
   },
   {
@@ -519,6 +553,7 @@ export const projectsData: Project[] = [
       de: "Buchung & Terminplanung",
       ar: "أنظمة الحجز والمواعيد",
     },
+    projectType: "webApplication",
     metaDescription: {
       en: "Case study: Consultation Booking Platform with 3-step client booking, temporary slot holds, admin approval controls, and WhatsApp alerts.",
       de: "Fallstudie Beratungsbuchungen: Mehrsprachige Buchungsplattform mit 3-Schritte-Assistent, Admin-Freigabe sowie WhatsApp- und E-Mail-Alerts.",
@@ -583,11 +618,11 @@ export const projectsData: Project[] = [
       de: "Entwickelt von CoreLogic Systems als durchgängige Lösung für Termin- und Beratungsmanagement mit mehreren Gesprächskanälen (Google Meet, WhatsApp-Audio, Direktanruf) und manueller Freigabe über zentrale Module: 3-Schritte-Buchungsassistent, Übersicht & Live-Status-Tracker, Admin-Auswertungen, Verfügbarkeits- & Leistungsverwaltung sowie Buchungsprotokolle.",
       ar: "تم تطويره بواسطة CoreLogic Systems كحل متكامل لإدارة المواعيد والاستشارات يدعم قنوات استشارة متعددة (Google Meet، مكالمة واتساب الصوتية، اتصال مباشر) ومسارات التحقق والاعتماد اليدوي من الإدارة عبر وحدات رئيسية تشمل: معالج حجز العملاء من 3 خطوات، ملخص الطلب وتتبع الحالة الفوري، تحليلات الإدارة الشاملة، إدارة التوفر والخدمات، وسجلات التدقيق والحجوزات.",
     },
-    demoLink: "https://booking-systembro.vercel.app/en",
-    demoNote: {
-      en: "Explore the live bilingual consultation booking wizard, status tracker, and scheduling flow",
-      de: "Live-Vorschau des mehrsprachigen Beratungsbuchungs-Assistenten mit Statusverfolgung und Terminplanung",
-      ar: "معاينة حية لمعالج حجز الاستشارات ثنائي اللغة وتتبع حالة الحجز وجدولة المواعيد",
+    liveUrl: "https://booking-systembro.vercel.app/en",
+    liveNote: {
+      en: "Live bilingual consultation booking platform with a 3-step client booking flow, status tracking, and admin scheduling controls.",
+      de: "Live-Buchungsplattform für Beratungen mit 3-Schritte-Buchungsassistent, Statusverfolgung und Admin-Terminverwaltung.",
+      ar: "منصة حجز استشارات ثنائية اللغة متاحة مباشرة، وتضم مسار حجز من 3 خطوات وتتبع حالة الحجز وإدارة المواعيد.",
     },
   },
   {
@@ -602,6 +637,7 @@ export const projectsData: Project[] = [
       de: "E-Commerce",
       ar: "التجارة الإلكترونية",
     },
+    projectType: "ecommercePlatform",
     metaDescription: {
       en: "Case study: ShopLink WhatsApp Storefront — digital product catalog with interactive cart drawer and one-click structured WhatsApp orders.",
       de: "Fallstudie ShopLink Storefront: Digitaler Produktkatalog mit interaktivem Warenkorb-Drawer und strukturierter Direktbestellung per WhatsApp.",
@@ -632,7 +668,7 @@ export const projectsData: Project[] = [
       ],
       de: [
         "Interaktive Kategoriefilter und Echtzeit-Produktsuche",
-        "Seitlicher Warenkorb mit automatischer Zwischensumme (im Demo-System in MYR; mehrere Währungen inkl. EUR umsetzbar)",
+        "Seitlicher Warenkorb mit automatischer Zwischensumme (im Originalprojekt in MYR; mehrere Währungen inkl. EUR umsetzbar)",
         "Bestellabschluss mit einem Klick direkt an WhatsApp",
         "Kategorie-Tabs, Live-Verfügbarkeitsanzeige, interaktiver Warenkorb-Drawer und strukturierte WhatsApp-Bestellnachricht",
       ],
@@ -649,11 +685,11 @@ export const projectsData: Project[] = [
       de: "Entwickelt von CoreLogic Systems für Geschäfte, Cafés und Bäckereien als schneller Online-Katalog, in dem Kundinnen und Kunden Artikel auswählen, Mengen anpassen und strukturierte Bestellübersichten direkt an das WhatsApp-Konto des Anbieters senden – mit Kategorie-Tabs, Live-Verfügbarkeit, interaktivem Warenkorb-Drawer und automatischer Bestellformatierung.",
       ar: "تم تطويرها بواسطة CoreLogic Systems لتمكين المتاجر والمقاهي والمخابز من امتلاك كتالوج رقمي سريع وسلس يتيح للعملاء تصفح المنتجات وتعديل الكميات وإرسال ملخصات طلبات منظمة مباشرة إلى واتساب التاجر، مع تبويبات الفئات، ومؤشرات التوفر الفوري، وسلة التسوق الجانبية التفاعلية، وتنسيق الطلب المباشر.",
     },
-    demoLink: "https://shope-link.vercel.app/",
-    demoNote: {
-      en: "Explore the live ShopLink Bakery storefront, interactive slide-over cart drawer, and one-click WhatsApp checkout",
-      de: "Live-Vorschau der ShopLink Bakery Storefront mit interaktivem Warenkorb-Drawer und direktem WhatsApp-Bestellabschluss",
-      ar: "معاينة حية لواجهة متجر ShopLink Bakery وسلة التسوق الجانبية التفاعلية وإرسال الطلب عبر واتساب",
+    liveUrl: "https://shope-link.vercel.app/",
+    liveNote: {
+      en: "Live ShopLink retail storefront featuring category browsing, an interactive slide-over cart, and direct WhatsApp order checkout.",
+      de: "Live-Storefront von ShopLink mit Kategorien, interaktivem Warenkorb-Drawer und direktem WhatsApp-Bestellabschluss.",
+      ar: "واجهة متجر ShopLink المباشرة مع تصفح الفئات وسلة التسوق الجانبية التفاعلية وإرسال الطلبات مباشرة عبر واتساب.",
     },
   },
 ];

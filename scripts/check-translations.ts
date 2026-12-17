@@ -138,12 +138,12 @@ function validateProjects() {
       }
     }
 
-    if (project.demoNote) {
+    if (project.liveNote) {
       for (const loc of LOCALES) {
-        const val = project.demoNote[loc];
+        const val = project.liveNote[loc];
         if (typeof val !== "string" || val.trim().length === 0) {
           errors.push(
-            `[config/work.ts] Project "${project.slug}" missing/empty demoNote.${loc}`
+            `[config/work.ts] Project "${project.slug}" missing/empty liveNote.${loc}`
           );
         }
       }

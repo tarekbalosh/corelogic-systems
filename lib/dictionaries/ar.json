@@ -78,7 +78,7 @@
     ],
     "portfolioTitle": "مشاريع مميزة",
     "portfolioSubtitle": "مجموعة من الأنظمة والتطبيقات المخصصة التي طورناها لعملائنا.",
-    "portfolioCta": "عرض النظام"
+    "portfolioCta": "عرض تفاصيل المشروع"
   },
   "about": {
     "heroTitle1": "من نحن",
@@ -240,18 +240,25 @@
     ]
   },
   "projectsPage": {
-    "heroTitle1": "أعمالنا",
-    "heroTitle2": "المميزة",
-    "heroSubtitle": "استكشف مجموعة من الأنظمة والتطبيقات المخصصة التي طورناها لاحتياجات تشغيلية حقيقية.",
-    "viewCaseStudy": "دراسة الحالة",
-    "backToAll": "العودة إلى جميع الأعمال",
+    "heroTitle1": "مشاريع",
+    "heroTitle2": "عملائنا",
+    "heroSubtitle": "أنظمة برمجية وتطبيقات ويب ومنصات حقيقية تم تصميمها وتطويرها وتسليمها لعملائنا وفق متطلبات أعمال فعلية.",
+    "viewCaseStudy": "عرض تفاصيل المشروع",
+    "backToAll": "العودة إلى جميع المشاريع",
     "challengeHeading": "التحدي",
     "solutionHeading": "الحل",
-    "featuresHeading": "الميزات الرئيسية",
+    "featuresHeading": "الميزات المنفّذة",
     "technologiesHeading": "التقنيات المستخدمة",
     "resultHeading": "النطاق والنتيجة",
-    "demoAvailable": "النسخة التجريبية متاحة",
-    "viewLiveDemo": "عرض النسخة التجريبية"
+    "liveWebsiteAvailable": "الموقع المباشر متاح",
+    "visitLiveWebsite": "زيارة الموقع المباشر",
+    "badges": {
+      "clientProject": "مشروع عميل",
+      "liveWebsite": "موقع مباشر",
+      "ecommercePlatform": "منصة تجارة إلكترونية",
+      "webApplication": "تطبيق ويب",
+      "saasPlatform": "منصة SaaS"
+    }
   },
   "serviceDetails": {
     "software-dev": {

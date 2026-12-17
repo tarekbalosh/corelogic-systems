@@ -77,10 +77,11 @@ export default async function LocalizedCaseStudyPage({ params }: PageProps) {
     project.features.en;
   const result =
     (project.result as Record<string, string>)[locale] ?? project.result.en;
-  const demoNote = project.demoNote
-    ? (project.demoNote as Record<string, string>)[locale] ??
-      project.demoNote.en
+  const liveNote = project.liveNote
+    ? (project.liveNote as Record<string, string>)[locale] ??
+      project.liveNote.en
     : null;
+  const platformBadge = dict.projectsPage.badges[project.projectType];
 
   const metaDescription =
     (project.metaDescription as Record<string, string>)[locale] ??
@@ -126,21 +127,55 @@ export default async function LocalizedCaseStudyPage({ params }: PageProps) {
         </Link>
 
         <header className="mb-16">
-          <span className="text-sm font-bold uppercase tracking-wider text-primary mb-4 block">
-            {category}
-          </span>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-8 break-words hyphens-auto">
+          <div className="flex flex-wrap items-center gap-2.5 mb-5">
+            <span className="px-3 py-1 text-xs font-semibold uppercase tracking-wide bg-primary/10 text-primary rounded-full border border-primary/20">
+              {dict.projectsPage.badges.clientProject}
+            </span>
+            <span className="px-3 py-1 text-xs font-semibold bg-foreground/5 text-foreground/80 rounded-full border border-foreground/10">
+              {platformBadge}
+            </span>
+            {project.liveUrl && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 rounded-full border border-emerald-500/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                <span>{dict.projectsPage.badges.liveWebsite}</span>
+              </span>
+            )}
+            <span className="text-xs font-semibold uppercase tracking-wider text-foreground/55">
+              {category}
+            </span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 break-words hyphens-auto">
             {title}
           </h1>
-          <div className="flex flex-wrap gap-2 mb-8">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-3 py-1 bg-foreground/5 rounded-full text-sm font-medium border border-foreground/10"
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <div className="flex flex-wrap gap-2">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-3 py-1 bg-foreground/5 rounded-full text-sm font-medium border border-foreground/10"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants({
+                  variant: "primary",
+                  size: "md",
+                  className: "w-full sm:w-auto shrink-0",
+                })}
               >
-                {tag}
-              </span>
-            ))}
+                <span>{dict.projectsPage.visitLiveWebsite}</span>
+                <ExternalLink
+                  size={17}
+                  className={isArabic ? "shrink-0 -scale-x-100" : "shrink-0"}
+                />
+              </a>
+            )}
           </div>
 
           <div className="aspect-video relative rounded-3xl overflow-hidden border border-foreground/10 shadow-2xl">
@@ -236,18 +271,21 @@ export default async function LocalizedCaseStudyPage({ params }: PageProps) {
             <p>{result}</p>
           </section>
 
-          {project.demoLink && (
+          {project.liveUrl && (
             <div className="pt-8 border-t border-foreground/10 flex flex-col sm:flex-row items-start sm:items-center gap-6 justify-between">
               <div>
-                <h3 className="font-bold text-foreground">
-                  {dict.projectsPage.demoAvailable}
-                </h3>
-                {demoNote && (
-                  <p className="text-sm text-foreground/60 mt-1">{demoNote}</p>
+                <div className="inline-flex items-center gap-2 mb-1">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                  <h3 className="font-bold text-foreground">
+                    {dict.projectsPage.liveWebsiteAvailable}
+                  </h3>
+                </div>
+                {liveNote && (
+                  <p className="text-sm text-foreground/65 mt-1">{liveNote}</p>
                 )}
               </div>
               <a
-                href={project.demoLink}
+                href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={buttonVariants({
@@ -256,10 +294,10 @@ export default async function LocalizedCaseStudyPage({ params }: PageProps) {
                   className: "w-full sm:w-auto shrink-0",
                 })}
               >
-                <span>{dict.projectsPage.viewLiveDemo}</span>
+                <span>{dict.projectsPage.visitLiveWebsite}</span>
                 <ExternalLink
                   size={18}
-                  className={isArabic ? "shrink-0 rotate-180" : "shrink-0"}
+                  className={isArabic ? "shrink-0 -scale-x-100" : "shrink-0"}
                 />
               </a>
             </div>
